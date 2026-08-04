@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terumbu Karang — Laporan Hasil Observasi</title>
+<meta name="description" content="Laporan hasil observasi tentang terumbu karang: pendahuluan, deskripsi, jenis, habitat, manfaat, dan kesimpulan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff6b4a'/%3E%3Cpath d='M20 70 Q30 40 40 70 Q50 30 60 70 Q70 45 80 70' stroke='white' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --abyss:#052436;
+    --abyss-deep:#02141e;
+    --reef:#0d6986;
+    --lagoon:#12a3a5;
+    --coral:#ff6b4a;
+    --coral-dark:#c1431f;
+    --sand:#f6f1e3;
+    --paper:#fffdf8;
+    --ink:#0b2436;
+    --ink-soft:#3c5568;
+    --line:#dcd4bf;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--sand);color:var(--ink);}
+  body{font-family:'Karla',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.disp{font-family:'Fraunces',serif;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--coral);color:white;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:22px 0;transition:all .3s ease;}
+  .nav.scrolled{padding:14px 0;background:rgba(255,253,248,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Fraunces',serif;font-weight:700;font-size:19px;letter-spacing:.02em;display:flex;align-items:center;gap:10px;}
+  .brand-mark{width:26px;height:26px;flex-shrink:0;}
+  .nav-links{display:none;gap:30px;align-items:center;}
+  .nav-links a{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);transition:color .2s;position:relative;padding-bottom:2px;}
+  .nav-links a:hover{color:var(--coral-dark);}
+  .nav-links a.active{color:var(--coral-dark);}
+  .nav-links a.active::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--coral);}
+  .menu-btn{display:flex;background:none;border:none;color:var(--ink);cursor:pointer;padding:6px;}
+  .mobile-menu{display:none;flex-direction:column;background:var(--paper);border-top:1px solid var(--line);padding:10px 24px 20px;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:12px 0;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line);}
+  @media(min-width:860px){
+    .nav-links{display:flex;}
+    .menu-btn{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:92vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#bfe4ee 0%, #7fc3d4 45%, #2f92a6 100%);overflow:hidden;padding-top:110px;}
+  .hero-rays{position:absolute;inset:0;opacity:.5;mix-blend-mode:screen;}
+  .hero-copy{position:relative;z-index:3;text-align:center;padding:0 24px 100px;}
+  .hero-eyebrow{color:var(--abyss-deep);font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:13px;margin-bottom:18px;opacity:.75;}
+  .hero-title{font-weight:900;font-size:clamp(3rem,11vw,7.5rem);line-height:.92;letter-spacing:-.01em;color:var(--abyss-deep);text-shadow:0 2px 30px rgba(255,255,255,.25);}
+  .hero-title em{font-style:italic;color:var(--coral);font-weight:500;}
+  .hero-sub{margin-top:22px;font-style:italic;font-size:clamp(1rem,2vw,1.35rem);color:#0b3242;opacity:.85;font-family:'Fraunces',serif;}
+  .hero-scene{position:absolute;bottom:0;left:0;right:0;z-index:2;}
+  .fish{position:absolute;opacity:.55;animation:drift 9s ease-in-out infinite;}
+  @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-10px)}}
+
+  /* ---------- info bar ---------- */
+  .infobar-wrap{position:relative;z-index:10;margin-top:-64px;}
+  .infobar{background:var(--paper);border-radius:20px;box-shadow:0 20px 50px -20px rgba(5,36,54,.35);display:grid;grid-template-columns:1fr;gap:20px;padding:28px;border:1px solid var(--line);}
+  @media(min-width:700px){.infobar{grid-template-columns:repeat(2,1fr);}}
+  @media(min-width:1000px){.infobar{grid-template-columns:repeat(4,1fr);}}
+  .info-item{display:flex;align-items:center;gap:14px;}
+  .info-ic{width:44px;height:44px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .info-label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);opacity:.65;}
+  .info-val{display:block;font-weight:700;font-size:15px;margin-top:2px;}
+
+  /* ---------- section chrome ---------- */
+  main{padding:80px 0 30px;}
+  .grid-main{display:grid;grid-template-columns:1fr;gap:64px;}
+  @media(min-width:1024px){.grid-main{grid-template-columns:5fr 7fr;gap:70px;}}
+  .col-left{display:flex;flex-direction:column;gap:52px;}
+  .col-right{display:flex;flex-direction:column;gap:60px;}
+
+  .sec-badge{display:flex;align-items:baseline;gap:16px;margin-bottom:22px;}
+  .sec-num{font-family:'Fraunces',serif;font-weight:600;font-size:14px;color:var(--coral-dark);letter-spacing:.06em;}
+  .sec-title{font-weight:600;font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--abyss);text-transform:uppercase;letter-spacing:.01em;}
+  .card{background:var(--paper);border-radius:18px;border:1px solid var(--line);}
+  .card-accent{border-left:4px solid var(--coral);}
+  .prose{font-size:17px;line-height:1.75;color:var(--ink-soft);font-weight:500;}
+  .prose p+p{margin-top:14px;}
+
+  /* specimen cards for coral types */
+  .specimen-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .specimen{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s ease, box-shadow .25s ease;}
+  .specimen:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(5,36,54,.4);}
+  .specimen-art{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
+  .specimen-body{padding:14px 14px 16px;}
+  .specimen-tag{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--coral-dark);opacity:.75;}
+  .specimen-name{font-family:'Fraunces',serif;font-weight:600;font-size:16px;margin-top:2px;color:var(--abyss);}
+  .specimen-desc{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.5;font-weight:500;}
+
+  /* deskripsi rows */
+  .desc-row{padding:22px;display:flex;gap:16px;border-bottom:1px solid var(--line);}
+  .desc-row:last-child{border-bottom:none;}
+  .desc-ic{width:50px;height:50px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .desc-title{font-family:'Fraunces',serif;font-weight:600;font-size:16.5px;color:var(--abyss);margin-bottom:3px;}
+  .desc-text{font-size:14.5px;color:var(--ink-soft);line-height:1.6;font-weight:500;}
+
+  /* manfaat list */
+  .benefit{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);}
+  .benefit:last-child{border-bottom:none;}
+  .benefit-ic{width:30px;height:30px;flex-shrink:0;}
+  .benefit p{font-size:16.5px;font-weight:600;color:var(--abyss);padding-top:2px;}
+
+  /* facts */
+  .fact-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 26px;text-align:center;transition:transform .25s ease;}
+  .fact-card:hover{transform:translateY(-6px);}
+  .fact-num{font-family:'Fraunces',serif;font-weight:900;font-size:30px;color:var(--coral);margin-bottom:14px;}
+  .fact-card p{font-weight:700;color:var(--abyss);line-height:1.5;font-size:14.5px;}
+
+  /* closing */
+  .closing{background:var(--abyss);color:#eaf3f4;padding:110px 0 90px;position:relative;overflow:hidden;}
+  .closing h2{font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:.01em;margin-bottom:26px;}
+  .closing p{font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:400;line-height:1.75;color:#c6dadd;max-width:760px;}
+
+  footer{background:var(--paper);padding:60px 24px;text-align:center;border-top:1px solid var(--line);}
+  .foot-title{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(1.3rem,3vw,2.1rem);background:linear-gradient(90deg,var(--abyss),var(--lagoon));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px;}
+  .foot-sub{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);opacity:.55;}
+
+  .top-btn{position:fixed;bottom:26px;right:26px;width:50px;height:50px;border-radius:50%;background:var(--coral);color:white;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px -8px rgba(193,67,31,.6);border:none;cursor:pointer;opacity:0;pointer-events:none;transform:scale(.8);transition:all .25s ease;z-index:40;}
+  .top-btn.show{opacity:1;pointer-events:auto;transform:scale(1);}
+  .top-btn:hover{background:var(--coral-dark);}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+      <svg class="brand-mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#ff6b4a"/><path d="M18 66 Q28 36 38 66 Q48 26 58 66 Q68 40 82 66" stroke="white" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+      Terumbu Karang
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#pendahuluan">Pendahuluan</a>
+      <a href="#deskripsi">Deskripsi</a>
+      <a href="#jenis">Jenis</a>
+      <a href="#habitat">Habitat</a>
+      <a href="#manfaat">Manfaat</a>
+      <a href="#kesimpulan">Kesimpulan</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#pendahuluan">Pendahuluan</a>
+    <a href="#deskripsi">Deskripsi</a>
+    <a href="#jenis">Jenis-jenis</a>
+    <a href="#habitat">Habitat</a>
+    <a href="#manfaat">Manfaat</a>
+    <a href="#kesimpulan">Kesimpulan</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="hero-rays" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <polygon points="150,0 250,0 500,800 400,800" fill="#ffffff" opacity=".18"/>
+    <polygon points="500,0 580,0 780,800 700,800" fill="#ffffff" opacity=".14"/>
+    <polygon points="820,0 900,0 1150,800 1050,800" fill="#ffffff" opacity=".1"/>
+  </svg>
+
+  <div class="hero-copy">
+    <div class="hero-eyebrow">Laporan Hasil Observasi</div>
+    <h1 class="hero-title">TERUMBU<br><em>Karang</em></h1>
+    <p class="hero-sub">"Menjaga keindahan laut, menyelamatkan kehidupan"</p>
+  </div>
+
+  <svg class="hero-scene" viewBox="0 0 1200 220" preserveAspectRatio="none" style="width:100%;height:auto;">
+    <path d="M0,220 L0,140 Q60,90 130,130 L150,220 Z" fill="#04283e" opacity=".9"/>
+    <path d="M120,220 L120,150 Q160,70 200,150 Q220,110 250,150 L270,220 Z" fill="#0d6986" opacity=".85"/>
+    <path d="M260,220 C270,160 330,150 340,200 C360,150 400,150 410,200 C420,160 460,165 470,220 Z" fill="#04283e" opacity=".92"/>
+    <path d="M470,220 L470,120 Q520,60 560,120 Q580,90 610,120 Q630,80 660,120 L680,220 Z" fill="#12a3a5" opacity=".8"/>
+    <path d="M680,220 C695,150 760,140 775,200 C800,140 850,145 860,200 C875,155 920,160 930,220 Z" fill="#04283e" opacity=".9"/>
+    <path d="M930,220 L930,130 Q985,75 1030,130 Q1050,95 1080,130 L1100,220 Z" fill="#0d6986" opacity=".85"/>
+    <path d="M1080,220 C1090,165 1150,155 1160,205 C1175,165 1200,170 1200,210 L1200,220 Z" fill="#04283e" opacity=".92"/>
+  </svg>
+  <svg class="fish" width="46" height="26" viewBox="0 0 46 26" style="left:20%;top:22%;animation-delay:.2s;"><path d="M2 13c8-10 24-10 32 0-8 10-24 10-32 0Z" fill="#04283e" opacity=".4"/><path d="M34 13l10-6v12l-10-6Z" fill="#04283e" opacity=".4"/></svg>
+  <svg class="fish" width="34" height="20" viewBox="0 0 46 26" style="left:70%;top:34%;animation-delay:1.4s;"><path d="M2 13c8-10 24-10 32 0-8 10-24 10-32 0Z" fill="#ff6b4a" opacity=".45"/><path d="M34 13l10-6v12l-10-6Z" fill="#ff6b4a" opacity=".45"/></svg>
+  <svg class="fish" width="28" height="16" viewBox="0 0 46 26" style="left:45%;top:14%;animation-delay:.8s;"><path d="M2 13c8-10 24-10 32 0-8 10-24 10-32 0Z" fill="#04283e" opacity=".3"/><path d="M34 13l10-6v12l-10-6Z" fill="#04283e" opacity=".3"/></svg>
+</header>
+
+<div class="container infobar-wrap">
+  <div class="infobar reveal" id="infobar">
+    <div class="info-item">
+      <div class="info-ic" style="background:#ffe3da;color:#c1431f;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div><span class="info-label">Nama Pengamat</span><span class="info-val">Alunna Ayasheena Kamila</span></div>
+    </div>
+    <div class="info-item">
+      <div class="info-ic" style="background:#dff2f2;color:#0d6986;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div><span class="info-label">Tanggal Observasi</span><span class="info-val">4 Agustus 2026</span></div>
+    </div>
+    <div class="info-item">
+      <div class="info-ic" style="background:#e2f2ea;color:#1b7a52;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div><span class="info-label">Tempat Observasi</span><span class="info-val">Pantai</span></div>
+    </div>
+    <div class="info-item">
+      <div class="info-ic" style="background:#fdeedb;color:#a3620c;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      </div>
+      <div><span class="info-label">Objek Observasi</span><span class="info-val">Terumbu Karang</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div class="grid-main">
+
+    <div class="col-left">
+
+      <div class="reveal card" style="overflow:hidden;">
+        <div style="background:var(--abyss);padding:16px;text-align:center;">
+          <h3 style="color:white;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:'Fraunces',serif;">Gambaran Terumbu Karang</h3>
+        </div>
+        <svg viewBox="0 0 400 300" style="width:100%;background:linear-gradient(180deg,#9fd6e0,#2f92a6);">
+          <ellipse cx="200" cy="270" rx="220" ry="40" fill="#04283e" opacity=".5"/>
+          <path d="M40,270 C50,210 90,190 110,240 C120,190 160,180 170,240 C185,180 215,180 225,240 C240,185 275,195 285,240 C300,195 335,210 345,270 Z" fill="#c1431f"/>
+          <path d="M60,270 C75,225 100,215 112,255 C130,215 155,210 165,255 C185,210 205,215 215,255 C235,210 260,220 270,255 C290,220 315,230 325,270 Z" fill="#ff6b4a"/>
+          <g stroke="#0d6986" stroke-width="5" stroke-linecap="round" fill="none">
+            <path d="M100 270 L95 220 L80 195"/><path d="M95 220 L110 200"/>
+            <path d="M300 270 L305 215 L320 185"/><path d="M305 215 L288 195"/>
+          </g>
+          <circle cx="140" cy="90" r="14" fill="#04283e" opacity=".35"/>
+          <circle cx="260" cy="120" r="9" fill="#04283e" opacity=".3"/>
+          <circle cx="90" cy="140" r="6" fill="#04283e" opacity=".25"/>
+        </svg>
+        <div style="padding:14px 16px;background:var(--sand);text-align:center;">
+          <p style="font-size:13px;font-weight:700;color:var(--ink-soft);">Rumah bagi ribuan kehidupan laut</p>
+        </div>
+      </div>
+
+      <div class="reveal" id="jenis">
+        <div class="sec-badge"><span class="sec-num">03</span><h2 class="sec-title">Jenis-jenis Terumbu Karang</h2></div>
+        <div class="specimen-grid" id="specimenGrid"></div>
+      </div>
+
+    </div>
+
+    <div class="col-right">
+
+      <section id="pendahuluan" class="reveal">
+        <div class="sec-badge"><span class="sec-num">01</span><h2 class="sec-title">Pendahuluan</h2></div>
+        <div class="card card-accent" style="padding:26px 28px;">
+          <div class="prose">
+            <p>Terumbu karang adalah ekosistem laut yang terbentuk dari kumpulan hewan kecil bernama polip karang, yang hidup berkoloni dan membentuk struktur keras. Terumbu karang termasuk salah satu ekosistem paling kaya keanekaragaman hayati di dunia dan memiliki peran penting bagi kehidupan laut maupun manusia.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="deskripsi" class="reveal">
+        <div class="sec-badge"><span class="sec-num">02</span><h2 class="sec-title">Deskripsi Terumbu Karang</h2></div>
+        <div class="card" id="descList"></div>
+      </section>
+
+      <section id="habitat" class="reveal">
+        <div class="sec-badge"><span class="sec-num">04</span><h2 class="sec-title">Habitat</h2></div>
+        <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:20px;">
+          <svg viewBox="0 0 400 170" style="width:100%;border-radius:12px;background:linear-gradient(180deg,#dff2f6 0%,#7fc3d4 40%,#0d6986 100%);">
+            <line x1="20" y1="10" x2="20" y2="160" stroke="#0b2436" stroke-width="1.2" opacity=".4"/>
+            <text x="26" y="16" font-size="9" fill="#0b2436" opacity=".55" font-family="Karla">0m</text>
+            <text x="26" y="90" font-size="9" fill="#0b2436" opacity=".55" font-family="Karla">15m</text>
+            <text x="26" y="158" font-size="9" fill="#0b2436" opacity=".55" font-family="Karla">30m</text>
+            <path d="M60,10 L90,10 L130,160 L100,160 Z" fill="#ffffff" opacity=".22"/>
+            <path d="M160,10 L185,10 L215,160 L190,160 Z" fill="#ffffff" opacity=".18"/>
+            <path d="M250,10 L275,10 L300,160 L280,160 Z" fill="#ffffff" opacity=".15"/>
+            <path d="M40,168 C70,140 110,145 130,168 C150,138 190,140 210,168 C230,145 265,140 290,168 C315,145 350,150 370,168 Z" fill="#c1431f"/>
+            <path d="M45,168 C70,150 100,155 115,168 C140,150 170,150 185,168 C205,152 235,150 255,168 C280,152 310,158 325,168 Z" fill="#ff6b4a"/>
+          </svg>
+          <div class="prose">
+            <p>Terumbu karang hidup di perairan laut dangkal yang jernih, hangat, dan memiliki salinitas stabil, biasanya pada kedalaman 1–30 meter. Terumbu karang membutuhkan cahaya matahari untuk mendukung fotosintesis alga zooxanthellae yang hidup bersimbiosis di dalam jaringannya.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="manfaat" class="reveal">
+        <div class="sec-badge"><span class="sec-num">05</span><h2 class="sec-title">Manfaat Terumbu Karang</h2></div>
+        <div class="card" style="padding:8px 26px;" id="benefitList"></div>
+      </section>
+
+      <section id="kesimpulan" class="reveal">
+        <div class="sec-badge"><span class="sec-num">06</span><h2 class="sec-title">Kesimpulan</h2></div>
+        <div class="card card-accent" style="padding:26px 28px;">
+          <div class="prose">
+            <p>Berdasarkan hasil observasi, terumbu karang merupakan ekosistem laut yang sangat penting bagi kehidupan. Terumbu karang memiliki berbagai jenis, bentuk, warna, dan manfaat. Namun, terumbu karang juga rentan terhadap kerusakan akibat pencemaran, penangkapan ikan yang tidak ramah lingkungan, dan perubahan iklim. Oleh karena itu, terumbu karang perlu dijaga dan dilestarikan agar tetap lestari dan terus memberikan manfaat bagi kehidupan di bumi.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<section class="closing">
+  <div class="container reveal">
+    <h2>Kesimpulan akhir</h2>
+    <p>Terumbu karang adalah ekosistem laut yang kaya manfaat dan keanekaragaman hayati tinggi. Melalui pengamatan ini, saya menyadari betapa pentingnya menjaga kelestarian terumbu karang, agar tetap indah dan bermanfaat bagi makhluk hidup — sekarang dan generasi mendatang.</p>
+  </div>
+</section>
+
+<section style="background:var(--sand);padding:100px 24px;">
+  <div class="container">
+    <h2 class="reveal" style="text-align:center;font-weight:800;font-size:clamp(1.7rem,3.6vw,2.5rem);color:var(--abyss);margin-bottom:56px;text-transform:uppercase;letter-spacing:.02em;">Tahukah kamu?</h2>
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;" id="factGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-title">Jaga laut · Jaga kehidupan · Jaga masa depan</div>
+  <p class="foot-sub">Laporan Observasi Terumbu Karang &copy; 2026</p>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Kembali ke atas">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+// ---------- data ----------
+const desc = [
+  {t:"Warna", d:"Terumbu karang memiliki warna beragam seperti cokelat, hijau, kuning, ungu, merah, dan biru — berasal dari alga zooxanthellae yang hidup di dalam jaringannya.", bg:"#dff2f2", fg:"#0d6986",
+   ic:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/>'},
+  {t:"Struktur", d:"Tersusun dari rangka kapur (kalsium karbonat) yang dihasilkan polip karang, membentuk terumbu kokoh dan tempat hidup berbagai biota laut.", bg:"#e2f2ea", fg:"#1b7a52",
+   ic:'<path d="M3 12h4l3-8 4 16 3-8h4"/>'},
+  {t:"Ukuran", d:"Terumbu karang dapat membentuk struktur sangat besar, bahkan membentang hingga ratusan kilometer di laut dangkal.", bg:"#fdeedb", fg:"#a3620c",
+   ic:'<path d="M8 3v4M16 3v4M3 11h18M5 21h14a2 2 0 0 0 2-2V7H3v12a2 2 0 0 0 2 2Z"/>'},
+  {t:"Fungsi", d:"Sebagai habitat ikan dan biota laut lainnya, pelindung pantai dari abrasi dan gelombang, serta sumber pangan dan mata pencaharian.", bg:"#ffe3da", fg:"#c1431f",
+   ic:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>'}
+];
+document.getElementById('descList').innerHTML = desc.map(x=>`
+  <div class="desc-row">
+    <div class="desc-ic" style="background:${x.bg};color:${x.fg};">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${x.ic}</svg>
+    </div>
+    <div><div class="desc-title">${x.t}</div><div class="desc-text">${x.d}</div></div>
+  </div>`).join('');
+
+const benefits = [
+  "Menjadi habitat bagi berbagai biota laut.",
+  "Melindungi pantai dari abrasi dan gelombang besar.",
+  "Sumber pangan dan mata pencaharian bagi manusia.",
+  "Mendukung pariwisata bahari dan ekonomi lokal.",
+  "Menjaga keseimbangan ekosistem laut."
+];
+document.getElementById('benefitList').innerHTML = benefits.map(b=>`
+  <div class="benefit">
+    <svg class="benefit-ic" viewBox="0 0 24 24" fill="none" stroke="#1b7a52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#e2f2ea" stroke="none"/><path d="M8 12.5l2.5 2.5L16 9"/></svg>
+    <p>${b}</p>
+  </div>`).join('');
+
+const specimens = [
+  {n:"Bercabang", d:"Menyerupai pohon bercabang.", col:"#c1431f", art:'<path d="M100 170 L100 100" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M100 130 L70 90 M100 130 L130 85 M100 110 L60 70 M100 110 L140 65" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>'},
+  {n:"Meja", d:"Datar dan lebar seperti meja.", col:"#0d6986", art:'<ellipse cx="100" cy="130" rx="70" ry="16" fill="#fff"/><rect x="94" y="130" width="12" height="40" fill="#fff"/>'},
+  {n:"Otak", d:"Berlekuk-lekuk menyerupai otak.", col:"#a3620c", art:'<circle cx="100" cy="120" r="55" fill="#fff"/><path d="M60 100 Q80 80 100 100 Q120 80 140 100 M55 120 Q80 105 100 120 Q120 105 145 120 M60 140 Q80 125 100 140 Q120 125 140 140" stroke="#a3620c" stroke-width="3" fill="none"/>'},
+  {n:"Masif", d:"Padat dan membulat.", col:"#1b7a52", art:'<ellipse cx="100" cy="130" rx="62" ry="46" fill="#fff"/>'},
+  {n:"Lunak", d:"Tidak memiliki kerangka keras.", col:"#12a3a5", art:'<path d="M55 175 Q45 100 75 75 Q90 110 80 175 Z" fill="#fff"/><path d="M100 175 Q95 90 120 65 Q130 110 118 175 Z" fill="#fff" opacity=".85"/><path d="M135 175 Q130 110 150 90 Q160 120 152 175 Z" fill="#fff" opacity=".7"/>'},
+  {n:"Api", d:"Memiliki tentakel penyengat.", col:"#ff6b4a", art:'<path d="M100 175 C70 150 70 110 100 70 C130 110 130 150 100 175Z" fill="#fff"/><path d="M100 175 C85 155 85 120 100 90 C115 120 115 155 100 175Z" fill="#ff6b4a" opacity=".5"/>'}
+];
+document.getElementById('specimenGrid').innerHTML = specimens.map((s,i)=>`
+  <div class="specimen reveal" style="transition-delay:${i*60}ms;">
+    <div class="specimen-art" style="background:${s.col};">
+      <svg width="86" height="72" viewBox="0 0 200 200">${s.art}</svg>
+    </div>
+    <div class="specimen-body">
+      <div class="specimen-tag">Spesimen 0${i+1}</div>
+      <div class="specimen-name">${s.n}</div>
+      <div class="specimen-desc">${s.d}</div>
+    </div>
+  </div>`).join('');
+
+const facts = [
+  "Terumbu karang menyediakan habitat bagi lebih dari 25% spesies ikan laut.",
+  "Sebagian terumbu karang butuh puluhan ribu tahun untuk terbentuk sepenuhnya.",
+  "1 cm terumbu karang bisa menjadi rumah bagi ribuan organisme kecil.",
+  "Terumbu karang adalah salah satu ekosistem paling produktif di lautan."
+];
+document.getElementById('factGrid').innerHTML = facts.map((f,i)=>`
+  <div class="fact-card reveal" style="transition-delay:${i*80}ms;"><div class="fact-num">0${i+1}</div><p>${f}</p></div>`).join('');
+
+// ---------- interactions ----------
+const nav = document.getElementById('nav');
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+  topBtn.classList.toggle('show', window.scrollY > 600);
+});
+
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', ()=> mobileMenu.classList.toggle('open'));
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click', ()=>mobileMenu.classList.remove('open')));
+
+topBtn.addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const id = a.getAttribute('href');
+    const t = document.querySelector(id);
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+},{threshold:.12, rootMargin:'0px 0px -60px 0px'});
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+});
+
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = ['pendahuluan','deskripsi','jenis','habitat','manfaat','kesimpulan'].map(id=>document.getElementById(id));
+const spy = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      navLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+en.target.id));
+    }
+  });
+},{rootMargin:'-45% 0px -45% 0px'});
+sections.forEach(s=>{ if(s) spy.observe(s); });
+</script>
+</body>
+</html>
